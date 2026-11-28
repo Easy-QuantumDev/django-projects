@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Tickets | HelpDesk{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/ticket_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tickets-page">
+
+    <!-- Header -->
+    <div class="tickets-header">
+
+        <div>
+            <span class="eyebrow">SUPPORT CENTER</span>
+
+            <h1>My Tickets</h1>
+
+            <p>
+                Manage and track all your support requests.
+            </p>
+        </div>
+
+        <a href="{% url 'tickets:create_ticket' %}" class="create-ticket-btn">
+            <span>+</span>
+            Create Ticket
+        </a>
+
+    </div>
+
+
+    <!-- Tickets Card -->
+    <div class="tickets-card">
+        <!-- Filters -->
+
+<div class="filters">
+
+    <form method="GET" class="filter-form">
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search tickets..."
+            >
+
+        </div>
+
+
+        <!-- Category -->
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+
+                <option
+                    value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category.name }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- Status -->
+
+        <select name="status">
+
+            <option value="">All Statuses</option>
+
+            <option value="open"
+                {% if selected_status == "open" %}selected{% endif %}>
+                Open
+            </option>
+
+            <option value="in_progress"
+                {% if selected_status == "in_progress" %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="resolved"
+                {% if selected_status == "resolved" %}selected{% endif %}>
+                Resolved
+            </option>
+
+            <option value="closed"
+                {% if selected_status == "closed" %}selected{% endif %}>
+                Closed
+            </option>
+
+        </select>
+
+
+        <!-- Priority -->
+
+        <select name="priority">
+
+            <option value="">All Priorities</option>
+
+            <option value="low"
+                {% if selected_priority == "low" %}selected{% endif %}>
+                Low
+            </option>
+
+            <option value="medium"
+                {% if selected_priority == "medium" %}selected{% endif %}>
+                Medium
+            </option>
+
+            <option value="high"
+                {% if selected_priority == "high" %}selected{% endif %}>
+                High
+            </option>
+
+            <option value="urgent"
+                {% if selected_priority == "urgent" %}selected{% endif %}>
+                Urgent
+            </option>
+
+        </select>
+
+
+        <!-- Apply -->
+
+        <button type="submit" class="filter-btn">
+            Filter
+        </button>
+
+
+        <!-- Reset -->
+
+        <a href="{% url 'tickets:ticket_list' %}" class="reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+</div>
+
+        <div class="tickets-card-header">
+
+            <div>
+                <h2>All Tickets</h2>
+
+                <p>
+                    {{ tickets|length }} ticket{{ tickets|length|pluralize }}
+                </p>
+            </div>
+
+        </div>
+
+
+        {% if tickets %}
+
+        <div class="table-wrapper">
+
+            <table class="tickets-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in tickets %}
+
+                    <tr>
+
+                        <!-- Ticket -->
+                        <td>
+
+                            <div class="ticket-info">
+
+                                <div class="ticket-icon">
+                                    #
+                                </div>
+
+                                <div>
+                                    <h3>
+                                        {{ ticket.title }}
+                                    </h3>
+
+                                    <span>
+                                        Ticket #{{ ticket.id }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- Category -->
+                        <td>
+                            <span class="category">
+                                {{ ticket.category.name }}
+                            </span>
+                        </td>
+
+
+                        <!-- Priority -->
+                        <td>
+
+                            <span class="priority priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- Status -->
+                        <td>
+
+                            <span class="status status-{{ ticket.status }}">
+                                {{ ticket.get_status_display }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- Created -->
+                        <td>
+
+                            <span class="created-date">
+                                {{ ticket.created_at|date:"M d, Y" }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- Action -->
+                        <td>
+
+                            <a href="#" class="view-ticket">
+                                View →
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty State -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                +
+            </div>
+
+            <h3>No tickets yet</h3>
+
+            <p>
+                You haven't created any support tickets yet.
+            </p>
+
+            <a href="{% url 'tickets:create_ticket' %}" class="empty-button">
+                Create Your First Ticket
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

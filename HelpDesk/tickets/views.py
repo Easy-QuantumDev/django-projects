@@ -1,10 +1,10 @@
 from django.shortcuts import render
-from django.views.generic import TemplateView,CreateView
+from django.views.generic import TemplateView,CreateView,ListView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from .froms import TicketForm
-from .models import Ticket
-
+from .models import Category, Ticket
+from django.contrib.auth.decorators import login_required
 def home(req):
     return render(req,'home.html')
 
@@ -25,7 +25,7 @@ class DashboardView(LoginRequiredMixin,TemplateView):
          
         return context
 class CreateTicket(CreateView) :
-    template_name ='create-ticket.html'
+    template_name ='create_ticket.html'
     model =   Ticket
     form_class = TicketForm
     success_url = reverse_lazy('tickets:dashboard')
@@ -34,4 +34,58 @@ class CreateTicket(CreateView) :
         form.instance.status = 'open'
         
         return super().form_valid(form)
-# Create your views here.
+
+@login_required(login_url='accounts:login')
+class ListTicketView(LoginRequiredMixin,ListView):
+    model = Ticket
+
+    template_name = 'list-ticket.html'
+
+    context_object_name = 'tickets'
+    def get_queryset(self):
+        
+        queryset = Ticket.objects.filter(owner=self.request.user)
+        
+        search = self.request.GET.get("search")
+        
+        status = self.request.GET.get("status")
+        
+        category = self.request.GET.get("category")
+        
+        priority = self.request.GET.get("priority")
+        
+        if search :
+            queryset = queryset.filter(title__icontains=search)
+        
+        
+        if category :
+            queryset = queryset.filter(category_id=category)
+        
+        
+        if status :
+            queryset = queryset.filter(status=status)
+        
+        
+        if priority :
+            queryset = queryset.filter(priority=priority)
+        
+        return queryset.order_by('-created_at')    
+    
+    def get_context_data(self, **kwargs):
+
+        context= super().get_context_data(**kwargs)
+
+        context['categories'] =Category.objects.all()
+
+        context['search'] = self.request.GET.get("search",'')
+
+        context['selected_category'] = self.request.GET.get("category",'')
+
+        context['selected_status'] = self.request.GET.get("status",'')
+
+        context['selected_priority'] = self.request.GET.get("piority",'')
+
+        return context
+    
+    
+
