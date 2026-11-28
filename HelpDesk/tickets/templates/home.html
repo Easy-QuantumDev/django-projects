@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}
+خانه | HelpDesk
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        {% if user.is_authenticated %}
+
+            <span class="welcome-badge">
+                خوش آمدی 👋
+            </span>
+
+            <h1>
+                سلام {{ user.username }}
+            </h1>
+
+            <p>
+                درخواست‌های پشتیبانی خودت را
+                از اینجا مدیریت کن.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#" class="primary-btn">
+                    ایجاد تیکت جدید
+                </a>
+
+                <a href="#" class="secondary-btn">
+                    مشاهده تیکت‌ها
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <span class="welcome-badge">
+                سیستم مدیریت پشتیبانی
+            </span>
+
+            <h1>
+                پشتیبانی را ساده‌تر مدیریت کنید.
+            </h1>
+
+            <p>
+                تمام درخواست‌های پشتیبانی خود را
+                در یک فضای ساده و یکپارچه مدیریت کنید.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{% url 'accounts:sign-up' %}" class="primary-btn">
+                    شروع کنید
+                </a>
+
+                <a href="{% url 'accounts:login' %}" class="secondary-btn">
+                    ورود به حساب
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            🎫
+        </div>
+
+        <h3>
+            مدیریت تیکت
+        </h3>
+
+        <p>
+            درخواست‌های پشتیبانی خود را
+            به‌سادگی ثبت و مدیریت کنید.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            💬
+        </div>
+
+        <h3>
+            ارتباط با پشتیبانی
+        </h3>
+
+        <p>
+            در هر تیکت با تیم پشتیبانی
+            در ارتباط باشید.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            📊
+        </div>
+
+        <h3>
+            پیگیری وضعیت
+        </h3>
+
+        <p>
+            وضعیت درخواست‌های خود را
+            در هر لحظه مشاهده کنید.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

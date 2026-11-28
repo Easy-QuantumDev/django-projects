@@ -1,0 +1,275 @@
+
+/* =========================
+   Page Layout
+========================= */
+
+.create-ticket-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 55px 25px 75px;
+    color: #242840;
+}
+
+/* =========================
+   Heading
+========================= */
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading .eyebrow {
+    display: block;
+    color: #6966e9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.form-heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.form-heading p {
+    color: #9295a7;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================
+   Form Card
+========================= */
+
+.ticket-form-card {
+    background: #fff;
+    border: 1px solid #ececf3;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(35, 39, 75, 0.04);
+}
+
+.form-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #f0f0f5;
+}
+
+.form-card-header h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.form-card-header p {
+    font-size: 12px;
+    color: #999bad;
+}
+
+.form-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    background: #f0efff;
+    color: #6966e9;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+/* =========================
+   Form Fields
+========================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 23px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #454960;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e7e8f0;
+    border-radius: 10px;
+    outline: none;
+    background: #fcfcfe;
+    color: #30344c;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.form-group input {
+    height: 47px;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.form-group select {
+    height: 47px;
+    cursor: pointer;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #7773ed;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(105, 102, 233, 0.09);
+}
+
+/* =========================
+   Form Row
+========================= */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* =========================
+   Errors
+========================= */
+
+.form-errors {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #d94e5c;
+    font-size: 12px;
+}
+
+.field-error {
+    color: #df555f;
+    font-size: 11px;
+}
+
+/* =========================
+   Actions
+========================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 22px;
+    margin-top: 8px;
+    border-top: 1px solid #f0f0f5;
+}
+
+.cancel-btn,
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 45px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.cancel-btn {
+    background: #f4f4f8;
+    color: #777b90;
+}
+
+.cancel-btn:hover {
+    background: #e9e9f0;
+    color: #454960;
+}
+
+.submit-btn {
+    border: none;
+    background: #6966e9;
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(105, 102, 233, 0.2);
+}
+
+.submit-btn:hover {
+    background: #5552d4;
+    transform: translateY(-2px);
+}
+
+.submit-btn span {
+    font-size: 17px;
+}
+
+/* =========================
+   Note
+========================= */
+
+.form-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #999bad;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.form-note span {
+    color: #7773ed;
+    font-size: 17px;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 600px) {
+    .create-ticket-page {
+        padding: 35px 16px 50px;
+    }
+
+    .form-heading h1 {
+        font-size: 25px;
+    }
+
+    .ticket-form-card {
+        padding: 22px 17px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+        width: 100%;
+    }
+}

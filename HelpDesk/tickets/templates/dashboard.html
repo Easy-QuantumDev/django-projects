@@ -1,0 +1,152 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | HelpDesk{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <span class="eyebrow">OVERVIEW</span>
+            <h1>Dashboard</h1>
+            <p>Welcome back, {{ request.user.username }}. Here's what's happening with your tickets.</p>
+        </div>
+
+        <a href="{% url 'tickets:create_ticket' %}" class="create-ticket-btn">
+            <span>+</span>
+            Create Ticket
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Total Tickets</span>
+                <div class="stat-icon purple">▤</div>
+            </div>
+            <h2>{{ total_tickets }}</h2>
+            <span class="stat-description">All your tickets</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Open Tickets</span>
+                <div class="stat-icon blue">◷</div>
+            </div>
+            <h2>{{ open_tickets }}</h2>
+            <span class="stat-description">Waiting for support</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">In Progress</span>
+                <div class="stat-icon orange">↻</div>
+            </div>
+            <h2>{{ in_progress_tickets }}</h2>
+            <span class="stat-description">Currently being handled</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Resolved</span>
+                <div class="stat-icon green">✓</div>
+            </div>
+            <h2>{{ resolved_tickets }}</h2>
+            <span class="stat-description">Successfully resolved</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Closed</span>
+                <div class="stat-icon red">×</div>
+            </div>
+            <h2>{{ closed_tickets }}</h2>
+            <span class="stat-description">Closed tickets</span>
+        </div>
+
+    </section>
+
+    <!-- Recent Tickets -->
+    <section class="recent-section">
+
+        <div class="section-header">
+            <div>
+                <span class="eyebrow">ACTIVITY</span>
+                <h2>Recent Tickets</h2>
+            </div>
+
+            <a href="{% url 'tickets:ticket_list' %}" class="view-all">
+                View all →
+            </a>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="tickets-table">
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for ticket in recent_tickets %}
+                    <tr>
+                        <td>
+                            <div class="ticket-title">
+                                <span class="ticket-dot"></span>
+                                {{ ticket.title }}
+                            </div>
+                        </td>
+
+                        <td>{{ ticket.category.name }}</td>
+
+                        <td>
+                            <span class="priority priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status status-{{ ticket.status }}">
+                                {{ ticket.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ ticket.created_at|date:"M d, Y" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div class="empty-icon">▤</div>
+                            <h3>No tickets yet</h3>
+                            <p>You haven't created any support tickets.</p>
+                            <a href="{% url 'tickets:create_ticket' %}">
+                                Create your first ticket
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

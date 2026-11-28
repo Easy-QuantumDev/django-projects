@@ -1,0 +1,100 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ثبت نام | HelpDesk</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <div class="brand">
+                <div class="brand-icon">H</div>
+                <span>HelpDesk</span>
+            </div>
+
+            <div class="auth-header">
+                <h1>ساخت حساب کاربری</h1>
+                <p>
+                    به HelpDesk خوش آمدید.
+                    برای شروع حساب خود را ایجاد کنید.
+                </p>
+            </div>
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="help-text">
+                                {{ field.help_text|safe }}
+                            </small>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="field-error">
+                                {% for error in field.errors %}
+                                    <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="submit-btn">
+                    ساخت حساب کاربری
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    قبلاً حساب ساخته‌اید؟
+                    <a href="#">وارد شوید</a>
+                </p>
+            </div>
+
+        </section>
+
+        <div class="auth-decoration">
+            <div class="decoration-content">
+                <h2>پشتیبانی هوشمند، تجربه بهتر</h2>
+                <p>
+                    تمام درخواست‌های پشتیبانی خود را
+                    در یک فضای ساده و یکپارچه مدیریت کنید.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

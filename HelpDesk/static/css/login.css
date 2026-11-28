@@ -1,0 +1,69 @@
+
+/* Login Page */
+
+.auth-card {
+    max-width: 460px;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrapper input {
+    width: 100%;
+}
+
+/* Password Toggle */
+
+.toggle-password {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #3448A5;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    padding: 5px;
+}
+
+.toggle-password:hover {
+    color: #293A8A;
+}
+
+/* Login Button */
+
+.submit-btn {
+    margin-top: 8px;
+}
+
+/* Error Messages */
+
+.error-message {
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    border-radius: 10px;
+    padding: 12px;
+    color: #BE123C;
+}
+
+.field-error {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}

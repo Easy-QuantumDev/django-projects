@@ -1,0 +1,118 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ورود | HelpDesk</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <div class="brand">
+                <div class="brand-icon">H</div>
+                <span>HelpDesk</span>
+            </div>
+
+            <div class="auth-header">
+                <h1>خوش برگشتی!</h1>
+                <p>
+                    برای ورود به حساب کاربری خود اطلاعاتت را وارد کن.
+                </p>
+            </div>
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {% if field.name == "username" %}
+                                نام کاربری
+                            {% elif field.name == "password" %}
+                                رمز عبور
+                            {% else %}
+                                {{ field.label }}
+                            {% endif %}
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            {{ field }}
+
+                            {% if field.name == "password" %}
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    id="togglePassword"
+                                    aria-label="نمایش رمز عبور"
+                                >
+                                    نمایش
+                                </button>
+                            {% endif %}
+
+                        </div>
+
+                        {% if field.errors %}
+                            <div class="field-error">
+                                {% for error in field.errors %}
+                                    <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="submit-btn">
+                    ورود به حساب کاربری
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    هنوز حساب کاربری نداری؟
+                    <a href="{% url 'accounts:sign-up' %}">ثبت‌نام کن</a>
+                </p>
+            </div>
+
+        </section>
+
+        <div class="auth-decoration">
+            <div class="decoration-content">
+                <h2>مدیریت پشتیبانی، ساده‌تر از همیشه</h2>
+                <p>
+                    وارد حساب خود شو و درخواست‌های پشتیبانی
+                    را در یک فضای یکپارچه مدیریت کن.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="{% static 'js/login.js' %}"></script>
+
+</body>
+</html>

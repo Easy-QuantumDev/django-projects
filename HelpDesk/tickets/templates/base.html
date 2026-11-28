@@ -1,0 +1,88 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HelpDesk{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="navbar-container">
+
+            <a href="{% url 'tickets:home' %}" class="logo">
+                <span class="logo-icon">H</span>
+                <span>HelpDesk</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="{% url 'tickets:home' %}">
+                    خانه
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    <a href="#">
+                        تیکت‌های من
+                    </a>
+
+                    <a href="#">
+                        ایجاد تیکت
+                    </a>
+
+                    <form method="POST" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">
+                            خروج
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'accounts:login' %}">
+                        ورود
+                    </a>
+
+                    <a href="{% url 'accounts:sign-up' %}" class="register-btn">
+                        ثبت‌نام
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            © 2026 HelpDesk — تمامی حقوق محفوظ است.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
