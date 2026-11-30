@@ -20,7 +20,7 @@
             <p>Welcome back, {{ request.user.username }}. Here's what's happening with your tickets.</p>
         </div>
 
-        <a href="{% url 'tickets:create_ticket' %}" class="create-ticket-btn">
+        <a href="{% url 'tickets:create-ticket' %}" class="create-ticket-btn">
             <span>+</span>
             Create Ticket
         </a>
@@ -85,7 +85,7 @@
                 <h2>Recent Tickets</h2>
             </div>
 
-            <a href="{% url 'tickets:ticket_list' %}" class="view-all">
+            <a href="{% url 'tickets:list-ticket' %}" class="view-all">
                 View all →
             </a>
         </div>

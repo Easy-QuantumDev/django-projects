@@ -1,10 +1,10 @@
 from django.shortcuts import render
-from django.views.generic import TemplateView,CreateView,ListView
+from django.views.generic import TemplateView,CreateView,ListView,DetailView    
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from .froms import TicketForm
 from .models import Category, Ticket
-from django.contrib.auth.decorators import login_required
+
 def home(req):
     return render(req,'home.html')
 
@@ -24,7 +24,7 @@ class DashboardView(LoginRequiredMixin,TemplateView):
         
          
         return context
-class CreateTicket(CreateView) :
+class CreateTicket(LoginRequiredMixin,CreateView) :
     template_name ='create_ticket.html'
     model =   Ticket
     form_class = TicketForm
@@ -35,11 +35,11 @@ class CreateTicket(CreateView) :
         
         return super().form_valid(form)
 
-@login_required(login_url='accounts:login')
+
 class ListTicketView(LoginRequiredMixin,ListView):
     model = Ticket
 
-    template_name = 'list-ticket.html'
+    template_name = 'list-tickets.html'
 
     context_object_name = 'tickets'
     def get_queryset(self):
@@ -83,9 +83,14 @@ class ListTicketView(LoginRequiredMixin,ListView):
 
         context['selected_status'] = self.request.GET.get("status",'')
 
-        context['selected_priority'] = self.request.GET.get("piority",'')
+        context['selected_priority'] = self.request.GET.get("priority",'')
 
         return context
     
     
-
+class DetailTicketView(LoginRequiredMixin,DetailView):
+    template_name = 'ticket-detail.html'
+    model = Ticket
+    context_object_name = 'ticket'
+    def get_queryset(self):
+        return Ticket.objects.filter(owner =self.request.user )

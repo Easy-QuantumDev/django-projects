@@ -1,0 +1,451 @@
+/* =========================================
+   Ticket Detail Page
+========================================= */
+
+.ticket-detail-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 30px 80px;
+}
+
+
+/* =========================================
+   Header
+========================================= */
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #a67c52;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.detail-header h1 {
+    margin: 0;
+    color: #2f2924;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.detail-header p {
+    margin-top: 12px;
+    color: #8b8178;
+    font-size: 14px;
+}
+
+.detail-header p span {
+    margin: 0 7px;
+    color: #c9b8a7;
+}
+
+
+/* =========================================
+   Back Button
+========================================= */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+    padding: 0 20px;
+
+    border: 1px solid #e6ddd5;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #5f554d;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    border-color: #b89a7b;
+    color: #9a704a;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   Main Layout
+========================================= */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 25px;
+}
+
+
+/* =========================================
+   Main Card
+========================================= */
+
+.ticket-main-card {
+    background: #ffffff;
+    border: 1px solid #eee6df;
+    border-radius: 16px;
+    padding: 32px;
+
+    box-shadow: 0 10px 35px rgba(72, 55, 40, 0.06);
+}
+
+
+/* =========================================
+   Section Header
+========================================= */
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee7e1;
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #a67c52;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.section-header h2 {
+    margin: 0;
+
+    color: #332c27;
+    font-size: 22px;
+}
+
+
+/* =========================================
+   Description
+========================================= */
+
+.description-box {
+    margin-top: 28px;
+    padding: 24px;
+
+    background: #faf8f6;
+    border: 1px solid #eee7e1;
+    border-radius: 12px;
+}
+
+.description-box p {
+    margin: 0;
+
+    color: #625a53;
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   Info Grid
+========================================= */
+
+.ticket-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.info-item {
+    min-height: 85px;
+    padding: 18px;
+
+    border: 1px solid #eee7e1;
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.info-label {
+    color: #9b9189;
+    font-size: 12px;
+}
+
+.info-value {
+    color: #3e3630;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Status
+========================================= */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 30px;
+    padding: 0 12px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-open {
+    background: #eaf6ee;
+    color: #3d8b5a;
+}
+
+.status-in_progress {
+    background: #fff4df;
+    color: #b27624;
+}
+
+.status-resolved {
+    background: #e9f2ff;
+    color: #4a78b8;
+}
+
+.status-closed {
+    background: #f0eeee;
+    color: #746d68;
+}
+
+
+/* =========================================
+   Priority
+========================================= */
+
+.priority {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    padding: 6px 11px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.priority-low {
+    background: #edf6ef;
+    color: #568060;
+}
+
+.priority-medium {
+    background: #fff5df;
+    color: #a97829;
+}
+
+.priority-high {
+    background: #fff0e8;
+    color: #c45f37;
+}
+
+.priority-urgent {
+    background: #fdeaea;
+    color: #c33e3e;
+}
+
+
+/* =========================================
+   Sidebar
+========================================= */
+
+.ticket-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-card {
+    padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid #eee6df;
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(72, 55, 40, 0.05);
+}
+
+
+/* =========================================
+   Large Status
+========================================= */
+
+.status-large {
+    margin-top: 15px;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.sidebar-card p {
+    margin-top: 12px;
+
+    color: #8b8178;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sidebar-card p strong {
+    color: #554b43;
+}
+
+
+/* =========================================
+   Sidebar Info
+========================================= */
+
+.sidebar-info {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.sidebar-info div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #eee7e1;
+}
+
+.sidebar-info div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.sidebar-info span {
+    color: #9a9088;
+    font-size: 12px;
+}
+
+.sidebar-info strong {
+    color: #403832;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   Sidebar Back
+========================================= */
+
+.sidebar-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+
+    border-radius: 11px;
+
+    background: #342d27;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-back:hover {
+    background: #4a4038;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 850px) {
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ticket-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-back {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .ticket-detail-page {
+        padding: 30px 18px 60px;
+    }
+
+    .detail-header h1 {
+        font-size: 27px;
+    }
+
+    .ticket-main-card {
+        padding: 22px;
+    }
+
+    .section-header {
+        flex-direction: column;
+    }
+
+    .ticket-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-sidebar {
+        display: flex;
+    }
+
+    .back-btn {
+        width: 100%;
+    }
+
+}

@@ -24,7 +24,7 @@
             </p>
         </div>
 
-        <a href="{% url 'tickets:create_ticket' %}" class="create-ticket-btn">
+        <a href="{% url 'tickets:create-ticket' %}" class="create-ticket-btn">
             <span>+</span>
             Create Ticket
         </a>
@@ -145,7 +145,7 @@
 
         <!-- Reset -->
 
-        <a href="{% url 'tickets:ticket_list' %}" class="reset-btn">
+        <a href="{% url 'tickets:list-ticket' %}" class="reset-btn">
             Reset
         </a>
 
@@ -256,7 +256,7 @@
                         <!-- Action -->
                         <td>
 
-                            <a href="#" class="view-ticket">
+                            <a href="{% url 'tickets:detail-ticket' ticket.pk %}" class="view-ticket">
                                 View →
                             </a>
 
@@ -288,7 +288,7 @@
                 You haven't created any support tickets yet.
             </p>
 
-            <a href="{% url 'tickets:create_ticket' %}" class="empty-button">
+            <a href="{% url 'tickets:create-ticket' %}" class="empty-button">
                 Create Your First Ticket
             </a>
 

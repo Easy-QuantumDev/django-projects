@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ticket #{{ ticket.id }} | HelpDesk{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/ticket_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="ticket-detail-page">
+
+    <!-- Header -->
+    <div class="detail-header">
+
+        <div>
+            <span class="eyebrow">SUPPORT TICKET</span>
+
+            <h1>{{ ticket.title }}</h1>
+
+            <p>
+                Ticket #{{ ticket.id }}
+                <span>•</span>
+                Created {{ ticket.created_at|date:"M d, Y" }}
+            </p>
+        </div>
+
+        <a href="{% url 'tickets:list-ticket' %}" class="back-btn">
+            ← Back to Tickets
+        </a>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="detail-layout">
+
+        <!-- Ticket Content -->
+        <div class="ticket-main-card">
+
+            <div class="section-header">
+                <div>
+                    <span class="section-label">DESCRIPTION</span>
+                    <h2>Ticket Details</h2>
+                </div>
+
+                <span class="status status-{{ ticket.status }}">
+                    {{ ticket.get_status_display }}
+                </span>
+            </div>
+
+
+            <div class="description-box">
+
+                <p>
+                    {{ ticket.description }}
+                </p>
+
+            </div>
+
+
+            <!-- Ticket Information -->
+
+            <div class="ticket-info-grid">
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Category
+                    </span>
+
+                    <span class="info-value">
+                        {{ ticket.category.name }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Priority
+                    </span>
+
+                    <span class="priority priority-{{ ticket.priority }}">
+                        {{ ticket.get_priority_display }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Created
+                    </span>
+
+                    <span class="info-value">
+                        {{ ticket.created_at|date:"M d, Y - H:i" }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span class="info-label">
+                        Last Updated
+                    </span>
+
+                    <span class="info-value">
+                        {{ ticket.updated_at|date:"M d, Y - H:i" }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Sidebar -->
+        <aside class="ticket-sidebar">
+
+            <div class="sidebar-card">
+
+                <span class="section-label">
+                    TICKET STATUS
+                </span>
+
+                <div class="status-large status-{{ ticket.status }}">
+                    {{ ticket.get_status_display }}
+                </div>
+
+                <p>
+                    Your support request is currently
+                    <strong>{{ ticket.get_status_display|lower }}</strong>.
+                </p>
+
+            </div>
+
+
+            <div class="sidebar-card">
+
+                <span class="section-label">
+                    TICKET INFO
+                </span>
+
+                <div class="sidebar-info">
+
+                    <div>
+                        <span>Ticket ID</span>
+                        <strong>#{{ ticket.id }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Category</span>
+                        <strong>{{ ticket.category.name }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Priority</span>
+                        <strong>{{ ticket.get_priority_display }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="{% url 'tickets:list-ticket' %}" class="sidebar-back">
+                ← View All Tickets
+            </a>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}
