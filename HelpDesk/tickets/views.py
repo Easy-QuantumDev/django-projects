@@ -1,9 +1,21 @@
-from django.shortcuts import render
-from django.views.generic import TemplateView,CreateView,ListView,DetailView    
+from django.shortcuts import render,redirect
+from django.views.generic import TemplateView,CreateView,ListView,DetailView ,UpdateView,DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from .froms import TicketForm
+from .froms import TicketForm,ReplyForm
 from .models import Category, Ticket
+
+from django.contrib.auth.mixins import UserPassesTestMixin
+
+
+class SupportRequiredMixin(UserPassesTestMixin):
+
+    def test_func(self):
+        return self.request.user.groups.filter(
+            name='Support'
+        ).exists()
+
+
 
 def home(req):
     return render(req,'home.html')
@@ -87,10 +99,66 @@ class ListTicketView(LoginRequiredMixin,ListView):
 
         return context
     
-    
-class DetailTicketView(LoginRequiredMixin,DetailView):
+class DetailTicketView(LoginRequiredMixin, DetailView):
     template_name = 'ticket-detail.html'
     model = Ticket
     context_object_name = 'ticket'
+
     def get_queryset(self):
-        return Ticket.objects.filter(owner =self.request.user )
+        return Ticket.objects.filter(owner=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['reply_form'] = ReplyForm()
+
+        return context
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+
+        form = ReplyForm(request.POST)
+
+        if form.is_valid():
+            reply = form.save(commit=False)
+
+            reply.ticket = self.object
+            reply.user = request.user
+
+            reply.save()
+
+            return redirect(
+                'tickets:detail-ticket',
+                pk=self.object.pk
+            )
+
+        context = self.get_context_data()
+        context['reply_form'] = form
+
+        return self.render_to_response(context)
+    
+class UpdateTicketView(LoginRequiredMixin,UpdateView):
+    model = Ticket
+    template_name = 'update-ticket.html'
+    context_object_name = 'ticket'
+    form_class = TicketForm
+    
+    def get_queryset(self):
+        return Ticket.objects.filter(owner=self.request.user)
+    
+    def get_success_url(self):
+        return reverse_lazy('tickets:detail-ticket',kwargs={'pk':self.object.pk})
+    
+    
+class DeleteTicket(LoginRequiredMixin, DeleteView):
+    model = Ticket
+    success_url = reverse_lazy('tickets:list-ticket')
+    def get_queryset(self):
+        return Ticket.objects.filter(owner=self.request.user) 
+
+
+
+
+class SupportDashboardView(LoginRequiredMixin, SupportRequiredMixin, TemplateView):
+
+    template_name = 'support-dashboard.html'

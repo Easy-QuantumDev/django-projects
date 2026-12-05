@@ -1,0 +1,218 @@
+
+/* =====================================
+   UPDATE TICKET PAGE
+===================================== */
+
+.update-ticket-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 55px 25px 85px;
+    color: #332c27;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.update-header {
+    margin-bottom: 35px;
+}
+
+.update-header .section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #a67c52;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.update-header h1 {
+    margin: 0;
+    color: #302820;
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.update-header p {
+    margin-top: 12px;
+    color: #91867c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   FORM CARD
+===================================== */
+
+.update-card {
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #eee5dc;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(72, 55, 40, 0.06);
+}
+
+/* =====================================
+   FORM FIELDS
+===================================== */
+
+.update-card form p {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0 0 25px;
+}
+
+.update-card label {
+    color: #554a40;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.update-card input,
+.update-card textarea,
+.update-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+
+    color: #403832;
+    background: #fcfaf8;
+
+    border: 1px solid #e8dfd7;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+
+    outline: none;
+    transition: all .25s ease;
+}
+
+.update-card textarea {
+    min-height: 170px;
+    resize: vertical;
+}
+
+.update-card input:focus,
+.update-card textarea:focus,
+.update-card select:focus {
+    background: #fff;
+    border-color: #b28a64;
+    box-shadow: 0 0 0 4px rgba(166, 124, 82, .10);
+}
+
+/* =====================================
+   HELP TEXT & ERRORS
+===================================== */
+
+.update-card .helptext {
+    color: #9a9088;
+    font-size: 11px;
+}
+
+.update-card ul.errorlist {
+    margin: 0;
+    padding: 10px 14px;
+    list-style: none;
+    color: #bd4848;
+    background: #fff0ef;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+/* =====================================
+   ACTIONS
+===================================== */
+
+.update-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 1px solid #eee7e1;
+}
+
+.update-actions a,
+.update-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0 23px;
+
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.update-actions a {
+    color: #71665d;
+    background: #f7f4f1;
+    border: 1px solid #e8dfd7;
+}
+
+.update-actions a:hover {
+    background: #eee8e2;
+    color: #3e342c;
+}
+
+.update-actions button {
+    color: #fff;
+    background: #9b7049;
+    border: 1px solid #9b7049;
+    box-shadow: 0 5px 15px rgba(155, 112, 73, .15);
+}
+
+.update-actions button:hover {
+    background: #785334;
+    border-color: #785334;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(155, 112, 73, .2);
+}
+
+.update-actions button:active {
+    transform: translateY(0);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+    .update-ticket-page {
+        padding: 35px 16px 55px;
+    }
+
+    .update-header h1 {
+        font-size: 28px;
+    }
+
+    .update-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .update-actions {
+        flex-direction: column-reverse;
+    }
+
+    .update-actions a,
+    .update-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

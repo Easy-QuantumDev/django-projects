@@ -5,6 +5,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/ticket_detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/delete_ticket.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -12,30 +13,42 @@
 <div class="ticket-detail-page">
 
     <!-- Header -->
-    <div class="detail-header">
+<div class="detail-header">
 
-        <div>
-            <span class="eyebrow">SUPPORT TICKET</span>
+    <div class="detail-heading">
+        <span class="eyebrow">SUPPORT TICKET #{{ ticket.id }}</span>
 
-            <h1>{{ ticket.title }}</h1>
+        <h1>{{ ticket.title }}</h1>
 
-            <p>
-                Ticket #{{ ticket.id }}
-                <span>•</span>
-                Created {{ ticket.created_at|date:"M d, Y" }}
-            </p>
-        </div>
+        <p>
+            Created {{ ticket.created_at|date:"M d, Y" }}
+        </p>
+    </div>
+
+    <div class="header-actions">
+
+        <a href="{% url 'tickets:update-ticket' ticket.pk %}"
+           class="edit-ticket-btn">
+            <span>✎</span>
+            Edit Ticket
+        </a>
 
         <a href="{% url 'tickets:list-ticket' %}" class="back-btn">
             ← Back to Tickets
         </a>
-
+        <button type="button"
+        class="delete-ticket-btn"
+        onclick="openDeleteModal()">
+    Delete Ticket
+</button>
     </div>
+
+</div>
 
 
     <!-- Main Content -->
     <div class="detail-layout">
-
+        
         <!-- Ticket Content -->
         <div class="ticket-main-card">
 
@@ -178,5 +191,181 @@
     </div>
 
 </div>
+<!-- Conversation -->
+<div class="conversation-card">
 
+    <div class="conversation-header">
+
+        <div>
+            <span class="section-label">CONVERSATION</span>
+
+            <h2>Conversation</h2>
+
+            <p>
+                Messages related to this support ticket.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="replies">
+
+{% for reply in ticket.replies.all %}
+
+    {% if reply.user == request.user %}
+
+        <div class="reply-item reply-owner">
+
+            <div class="reply-meta">
+
+                <strong>
+                    You
+                </strong>
+
+                <span>
+                    {{ reply.created_at|date:"M d, Y - H:i" }}
+                </span>
+
+            </div>
+
+            <div class="reply-message">
+                {{ reply.message }}
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="reply-item reply-support">
+
+            <div class="reply-meta">
+
+                <strong>
+                    {{ reply.user.username }}
+                </strong>
+
+                <span>
+                    {{ reply.created_at|date:"M d, Y - H:i" }}
+                </span>
+
+            </div>
+
+            <div class="reply-message">
+                {{ reply.message }}
+            </div>
+            
+        </div>
+
+    {% endif %}
+
+{% empty %}
+
+    <div class="empty-replies">
+        No replies yet.
+    </div>
+
+{% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- Reply Form -->
+<div class="reply-card">
+
+    <div class="reply-header">
+        <span class="section-label">REPLY</span>
+
+        <h2>Reply to this ticket</h2>
+
+        <p>
+            Add a message to continue the conversation.
+        </p>
+    </div>
+
+    <form method="POST" class="reply-form">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            {{ reply_form.message }}
+        </div>
+
+        <button type="submit" class="reply-btn">
+            Send Reply
+        </button>
+
+    </form>
+
+</div>
+<!-- Delete Confirmation Modal -->
+
+<div class="delete-modal" id="deleteModal">
+
+    <div class="delete-modal-card">
+
+        <div class="delete-modal-icon">
+            !
+        </div>
+
+        <span class="section-label">DELETE TICKET</span>
+
+        <h2>Are you sure?</h2>
+
+        <p>
+            You are about to permanently delete
+            <strong>{{ ticket.title }}</strong>.
+            This action cannot be undone.
+        </p>
+
+        <form method="POST"
+              action="{% url 'tickets:delete-ticket' ticket.pk %}">
+
+            {% csrf_token %}
+
+            <div class="delete-modal-actions">
+
+                <button type="button"
+                        class="cancel-delete-btn"
+                        onclick="closeDeleteModal()">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="confirm-delete-btn">
+                    Yes, Delete
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<script>
+    const deleteModal = document.getElementById('deleteModal');
+
+    function openDeleteModal() {
+        deleteModal.classList.add('active');
+    }
+
+    function closeDeleteModal() {
+        deleteModal.classList.remove('active');
+    }
+
+    deleteModal.addEventListener('click', function(event) {
+        if (event.target === deleteModal) {
+            closeDeleteModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeDeleteModal();
+        }
+    });
+</script>
 {% endblock %}
