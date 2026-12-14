@@ -4,16 +4,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from .froms import TicketForm,ReplyForm
 from .models import Category, Ticket
-
 from django.contrib.auth.mixins import UserPassesTestMixin
 
-
-class SupportRequiredMixin(UserPassesTestMixin):
-
-    def test_func(self):
-        return self.request.user.groups.filter(
-            name='Support'
-        ).exists()
 
 
 
@@ -158,7 +150,67 @@ class DeleteTicket(LoginRequiredMixin, DeleteView):
 
 
 
+# support views
+class SupportRequiredMixin(UserPassesTestMixin):
 
-class SupportDashboardView(LoginRequiredMixin, SupportRequiredMixin, TemplateView):
+    def test_func(self):
+        user = self.request.user
 
+        return (
+            user.is_authenticated
+            and user.groups.filter(name='Support').exists()
+        )
+
+
+
+
+
+
+class SupportDashboardView(LoginRequiredMixin,SupportRequiredMixin,TemplateView):
     template_name = 'support-dashboard.html'
+    def get_context_data(self, **kwargs):
+        context =  super().get_context_data(**kwargs)
+        tickets = Ticket.objects.all()
+        context['total_tickets'] = tickets.count()
+        context['open_tickets'] = tickets.filter(status = 'open').count()
+        context['in_progress_tickets'] = tickets.filter(
+            status='in_progress'
+        ).count()
+        context['resolved_tickets'] = tickets.filter(
+            status='resolved'
+        ).count()
+        context['closed_tickets'] = tickets.filter(
+            status='closed'
+        ).count()
+        context['recent_tickets'] = tickets.order_by(
+            '-created_at'
+        )[:5]
+        return context
+
+
+
+
+class SupportTicketListView(LoginRequiredMixin,SupportRequiredMixin,ListView):
+    model = Ticket
+    template_name = 'support-ticket-list.html'
+    context_object_name = 'tickets'
+    def get_queryset(self):
+        queryset =  Ticket.objects.all().order_by('-created_at')
+        search = self.request.GET.get('search')
+        status = self.request.GET.get('status')
+        priority = self.request.GET.get('Priority')
+        category = self.request.GET.get('category')
+
+        if search:
+            queryset = queryset.filter(title__icontains=search)
+        if status:
+            queryset = queryset.filter(status=status)    
+        if priority:
+            queryset = queryset.filter(priority=priority)
+            
+        if category:
+            queryset = queryset.filter(category_id = category)
+
+        return queryset    
+    
+    

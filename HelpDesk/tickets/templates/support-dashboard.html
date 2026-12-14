@@ -1,0 +1,154 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Support Dashboard | HelpDesk{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/support_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="support-dashboard">
+
+    <!-- Header -->
+
+    <div class="support-header">
+
+        <div>
+            <span class="section-label">SUPPORT MANAGEMENT</span>
+            <h1>Support Dashboard</h1>
+            <p>Monitor and manage all customer support tickets.</p>
+        </div>
+
+        <div class="support-badge">
+            <span class="online-dot"></span>
+            Support Panel
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="support-stats">
+
+        <div class="support-stat-card">
+            <span>Total Tickets</span>
+            <h2>{{ total_tickets }}</h2>
+            <small>All customer tickets</small>
+        </div>
+
+        <div class="support-stat-card">
+            <span>Open Tickets</span>
+            <h2>{{ open_tickets }}</h2>
+            <small>Waiting for support</small>
+        </div>
+
+        <div class="support-stat-card">
+            <span>In Progress</span>
+            <h2>{{ in_progress_tickets }}</h2>
+            <small>Currently being handled</small>
+        </div>
+
+        <div class="support-stat-card">
+            <span>Resolved</span>
+            <h2>{{ resolved_tickets }}</h2>
+            <small>Successfully resolved</small>
+        </div>
+
+        <div class="support-stat-card">
+            <span>Closed</span>
+            <h2>{{ closed_tickets }}</h2>
+            <small>Closed tickets</small>
+        </div>
+
+    </div>
+
+
+    <!-- Recent Tickets -->
+
+    <div class="support-table-card">
+
+        <div class="support-table-header">
+
+            <div>
+                <span class="section-label">LATEST REQUESTS</span>
+                <h2>Recent Tickets</h2>
+            </div>
+
+            <span class="ticket-count">
+                {{ total_tickets }} Tickets
+            </span>
+
+        </div>
+
+
+        <div class="support-table-wrapper">
+
+            <table class="support-table">
+
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Customer</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ticket in recent_tickets %}
+
+                    <tr>
+
+                        <td>
+                            <strong>#{{ ticket.id }}</strong>
+                            <span>{{ ticket.title }}</span>
+                        </td>
+
+                        <td>{{ ticket.owner.username }}</td>
+
+                        <td>{{ ticket.category.name }}</td>
+
+                        <td>
+                            <span class="priority priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status status-{{ ticket.status }}">
+                                {{ ticket.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ ticket.created_at|date:"M d, Y" }}</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="empty-table">
+                            No tickets have been created yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,410 @@
+
+/* =========================================
+   SUPPORT DASHBOARD
+========================================= */
+
+.support-dashboard {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 55px 30px 90px;
+    color: #332b25;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.support-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.support-header .section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #ad8258;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.support-header h1 {
+    margin: 0;
+    color: #30251d;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.support-header p {
+    margin: 12px 0 0;
+    color: #91857b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Badge */
+
+.support-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px;
+    color: #725a43;
+    background: #fff;
+    border: 1px solid #eee4d9;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 750;
+    box-shadow: 0 5px 20px rgba(62, 43, 26, .04);
+    white-space: nowrap;
+}
+
+.online-dot {
+    width: 9px;
+    height: 9px;
+    background: #5da878;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(93, 168, 120, .13);
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.support-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 32px;
+}
+
+.support-stat-card {
+    position: relative;
+    min-width: 0;
+    padding: 24px 21px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee7df;
+    border-radius: 17px;
+    box-shadow: 0 8px 30px rgba(65, 45, 28, .035);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.support-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(65, 45, 28, .09);
+}
+
+.support-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #b68b62;
+}
+
+.support-stat-card:nth-child(2)::before {
+    background: #d3a64e;
+}
+
+.support-stat-card:nth-child(3)::before {
+    background: #7098bd;
+}
+
+.support-stat-card:nth-child(4)::before {
+    background: #67a77c;
+}
+
+.support-stat-card:nth-child(5)::before {
+    background: #92918d;
+}
+
+.support-stat-card span {
+    display: block;
+    color: #92867b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.support-stat-card h2 {
+    margin: 17px 0 9px;
+    color: #30251d;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.support-stat-card small {
+    color: #a69b91;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TABLE CONTAINER
+========================================= */
+
+.support-table-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee6de;
+    border-radius: 19px;
+    box-shadow: 0 12px 40px rgba(65, 45, 28, .045);
+}
+
+/* Table Header */
+
+.support-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 27px 28px;
+    border-bottom: 1px solid #f0eae4;
+}
+
+.support-table-header .section-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #ad8258;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.support-table-header h2 {
+    margin: 0;
+    color: #34291f;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.ticket-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    color: #8d6a48;
+    background: #f8f2eb;
+    border: 1px solid #eee2d5;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.support-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.support-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.support-table thead {
+    background: #fbf9f6;
+}
+
+.support-table th {
+    padding: 17px 21px;
+    color: #9a8d82;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.support-table td {
+    padding: 20px 21px;
+    color: #665a50;
+    border-bottom: 1px solid #f1ece7;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.support-table tbody tr {
+    transition: background .2s ease;
+}
+
+.support-table tbody tr:hover {
+    background: #fdfbf9;
+}
+
+.support-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Ticket Column */
+
+.support-table td:first-child {
+    min-width: 210px;
+}
+
+.support-table td:first-child strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #b08459;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.support-table td:first-child span {
+    display: block;
+    max-width: 240px;
+    overflow: hidden;
+    color: #3d3128;
+    font-size: 12px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+}
+
+/* Customer */
+
+.support-table td:nth-child(2) {
+    color: #50443a;
+    font-weight: 650;
+}
+
+/* =========================================
+   PRIORITY BADGES
+========================================= */
+
+.priority,
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.priority-low {
+    color: #58836a;
+    background: #edf6ef;
+}
+
+.priority-medium {
+    color: #a17b38;
+    background: #fff6e3;
+}
+
+.priority-high {
+    color: #bd783e;
+    background: #fff0e3;
+}
+
+.priority-urgent {
+    color: #bd4d4d;
+    background: #fff0ef;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status-open {
+    color: #987638;
+    background: #fff6e2;
+}
+
+.status-in_progress {
+    color: #527da2;
+    background: #edf5fc;
+}
+
+.status-resolved {
+    color: #4d8965;
+    background: #edf7f0;
+}
+
+.status-closed {
+    color: #77736f;
+    background: #f0efed;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-table {
+    padding: 55px 20px !important;
+    color: #a59a90 !important;
+    text-align: center;
+    font-size: 13px !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .support-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .support-dashboard {
+        padding: 35px 18px 60px;
+    }
+
+    .support-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .support-header h1 {
+        font-size: 29px;
+    }
+
+    .support-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .support-stat-card {
+        padding: 21px 17px;
+    }
+
+    .support-stat-card h2 {
+        font-size: 29px;
+    }
+
+    .support-table-header {
+        padding: 23px 19px;
+    }
+
+    .support-table th,
+    .support-table td {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 430px) {
+    .support-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .support-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

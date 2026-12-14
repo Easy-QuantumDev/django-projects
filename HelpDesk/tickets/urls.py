@@ -1,5 +1,6 @@
 from django.urls import path
-from .views import home ,DashboardView,CreateTicket,ListTicketView,DetailTicketView,UpdateTicketView,DeleteTicket,SupportDashboardView
+from .views import home ,DashboardView,CreateTicket,ListTicketView,DetailTicketView,UpdateTicketView,DeleteTicket,SupportDashboardView,SupportDashboardView,SupportTicketListView
+
 app_name = 'tickets'
 urlpatterns = [
     
@@ -17,9 +18,9 @@ urlpatterns = [
     
     path("delete-ticket/<int:pk>/",DeleteTicket.as_view(),name='delete-ticket'),
     
+    # support urls
     path("support-dashboard/",SupportDashboardView.as_view(),name='support'),
-
-    
+    path('support-dashboard-ticket-list/',SupportTicketListView.as_view(),name='support-ticket-list')
     
 
 
