@@ -107,7 +107,7 @@
                     <tr>
 
                         <td>
-                            <strong>#{{ ticket.id }}</strong>
+                            <strong><a style="color: blue; font-weight: 900; background-color: lightblue; width: 20px; height: 20px; border-radius: 100%;" href="{% url 'tickets:support-ticket-detail' ticket.pk %}">#{{ticket.id}}</a></strong>
                             <span>{{ ticket.title }}</span>
                         </td>
 

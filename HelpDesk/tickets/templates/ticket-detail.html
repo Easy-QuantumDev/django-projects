@@ -48,7 +48,31 @@
 
     <!-- Main Content -->
     <div class="detail-layout">
-        
+        <section class="assignment-section">
+
+    <h3>Assign Support Agent</h3>
+
+    <form method="POST" class="assignment-form">
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="action"
+            value="assign_ticket"
+        >
+
+        {{ assignment_form.assigned_to }}
+
+        {% for error in assignment_form.assigned_to.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit">
+            Assign Ticket
+        </button>
+    </form>
+
+</section>
         <!-- Ticket Content -->
         <div class="ticket-main-card">
 

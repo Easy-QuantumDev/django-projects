@@ -33,22 +33,47 @@
 
                 {% if user.is_authenticated %}
 
-                    <a href="{% url 'tickets:list-ticket' %}">
-                        تیکت‌های من
-                    </a>
+                    {% if is_support %}
 
-                    <a href="{% url 'tickets:create-ticket' %}">
-                        ایجاد تیکت
-                    </a>
+                        <!-- Support Navigation -->
+
+                        <a href="{% url 'tickets:support' %}">
+                            داشبورد پشتیبان
+                        </a>
+
+                        <a href="{% url 'tickets:support-ticket-list' %}">
+                            مدیریت تیکت‌ها
+                        </a>
+
+                    {% else %}
+
+                        <!-- Customer Navigation -->
+
+                        <a href="{% url 'tickets:support' %}">
+                            داشبورد من
+                        </a>
+
+                        <a href="{% url 'tickets:list-ticket' %}">
+                            تیکت‌های من
+                        </a>
+
+                        <a href="{% url 'tickets:create-ticket' %}">
+                            ایجاد تیکت
+                        </a>
+
+                    {% endif %}
 
                     <form method="POST" action="{% url 'accounts:logout' %}">
                         {% csrf_token %}
+
                         <button type="submit" class="logout-btn">
                             خروج
                         </button>
                     </form>
 
                 {% else %}
+
+                    <!-- Guest Navigation -->
 
                     <a href="{% url 'accounts:login' %}">
                         ورود
@@ -66,14 +91,12 @@
 
     </header>
 
-
     <main class="main-content">
 
         {% block content %}
         {% endblock %}
 
     </main>
-
 
     <footer class="footer">
 

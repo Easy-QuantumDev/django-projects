@@ -1,11 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Support Tickets{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/support_ticket_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="support-tickets-page">
+
+    <div class="page-header">
+        <div>
+            <h1>All Support Tickets</h1>
+            <p>Manage and review all submitted tickets.</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <form method="GET" class="filter-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search tickets..."
+            value="{{ search }}"
+        >
+
+        <select name="status">
+            <option value="">All Statuses</option>
+            <option value="open" {% if selected_status == 'open' %}selected{% endif %}>Open</option>
+            <option value="in_progress" {% if selected_status == 'in_progress' %}selected{% endif %}>In Progress</option>
+            <option value="resolved" {% if selected_status == 'resolved' %}selected{% endif %}>Resolved</option>
+            <option value="closed" {% if selected_status == 'closed' %}selected{% endif %}>Closed</option>
+        </select>
+
+        <select name="priority">
+            <option value="">All Priorities</option>
+            <option value="low" {% if selected_priority == 'low' %}selected{% endif %}>Low</option>
+            <option value="medium" {% if selected_priority == 'medium' %}selected{% endif %}>Medium</option>
+            <option value="high" {% if selected_priority == 'high' %}selected{% endif %}>High</option>
+            <option value="urgent" {% if selected_priority == 'urgent' %}selected{% endif %}>Urgent</option>
+        </select>
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+                >
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{% url 'tickets:support-ticket-list' %}" class="reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+    <!-- Tickets Table -->
+    <div class="tickets-table-wrapper">
+
+        <table class="tickets-table">
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Customer</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for ticket in tickets %}
+
+                    <tr>
+                        <td><a style="color: blue; font-weight: 900; background-color: lightblue; width: 20px; height: 20px; border-radius: 100%;" href="{% url 'tickets:support-ticket-detail' ticket.pk %}">{{ticket.id}}</a></td>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.owner.username }}</td>
+                        <td>{{ ticket.category.name }}</td>
+                        <td>
+                            <span class="priority priority-{{ ticket.priority }}">
+                                {{ ticket.get_priority_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status status-{{ ticket.status }}">
+                                {{ ticket.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ ticket.created_at|date:"Y/m/d H:i" }}</td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No tickets found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

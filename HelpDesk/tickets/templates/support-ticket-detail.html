@@ -1,0 +1,185 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/support_ticket_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="support-detail-page">
+
+    <!-- Header -->
+    <div class="detail-header">
+        <div>
+            <h1>{{ ticket.title }}</h1>
+            <p>
+                Ticket #{{ ticket.id }} ·
+                Submitted by {{ ticket.owner.username }}
+            </p>
+        </div>
+
+        <a href="{% url 'tickets:support-ticket-list' %}" class="back-btn">
+            Back to Tickets
+        </a>
+    </div>
+
+    <!-- Ticket Information -->
+    <div class="ticket-info-grid">
+
+        <div class="info-card">
+            <span>Customer</span>
+            <strong>{{ ticket.owner.username }}</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Category</span>
+            <strong>{{ ticket.category.name }}</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Priority</span>
+            <strong>{{ ticket.get_priority_display }}</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Status</span>
+            <strong>{{ ticket.get_status_display }}</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Created</span>
+            <strong>{{ ticket.created_at|date:"Y/m/d H:i" }}</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Assigned Support</span>
+            <strong>
+                {% if ticket.assigned_to %}
+                    {{ ticket.assigned_to.username }}
+                {% else %}
+                    Not Assigned
+                {% endif %}
+            </strong>
+        </div>
+
+    </div>
+
+    <!-- Change Ticket Status -->
+    <div class="status-section">
+
+        <h2>Manage Ticket Status</h2>
+
+        <p>
+            Current status:
+            <strong>{{ ticket.get_status_display }}</strong>
+        </p>
+
+        <form method="POST" class="status-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="change_status">
+
+            {{ status_form.status }}
+            {{ status_form.status.errors }}
+
+            <button type="submit" class="status-btn">
+                Update Status
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Assign Support Agent -->
+    <div class="assignment-section">
+
+        <h2>Assign Support Agent</h2>
+
+        <p>
+            {% if ticket.assigned_to %}
+                Current agent:
+                <strong>{{ ticket.assigned_to.username }}</strong>
+            {% else %}
+                No support agent assigned yet.
+            {% endif %}
+        </p>
+
+        <form method="POST" class="assignment-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="assign_ticket">
+
+            {{ assignment_form.assigned_to }}
+            {{ assignment_form.assigned_to.errors }}
+
+            <button type="submit">
+                Assign Ticket
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Ticket Description -->
+    <div class="ticket-description">
+
+        <h2>Ticket Description</h2>
+
+        <p>{{ ticket.description|linebreaksbr }}</p>
+
+    </div>
+
+    <!-- Conversation -->
+    <div class="conversation-section">
+
+        <h2>Conversation</h2>
+
+        <div class="messages-container">
+
+            {% for reply in ticket.replies.all %}
+
+                <div class="message">
+
+                    <div class="message-header">
+                        <strong>{{ reply.user.username }}</strong>
+
+                        <small>
+                            {{ reply.created_at|date:"Y/m/d H:i" }}
+                        </small>
+                    </div>
+
+                    <p>{{ reply.message|linebreaksbr }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <p class="empty-conversation">
+                    No replies yet. Start the conversation.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Reply Form -->
+        <form method="POST" class="reply-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="action" value="reply">
+
+            {{ reply_form.message }}
+            {{ reply_form.message.errors }}
+
+            <button type="submit">
+                Send Reply
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
