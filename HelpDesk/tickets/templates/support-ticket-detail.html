@@ -93,35 +93,49 @@
 
     </div>
 
-    <!-- Assign Support Agent -->
-    <div class="assignment-section">
+    <!-- Assign Support Agent --><!-- Assign Support Agent -->
+<div class="assignment-section">
 
-        <h2>Assign Support Agent</h2>
+    <h2>Assign Support Agent</h2>
 
-        <p>
-            {% if ticket.assigned_to %}
-                Current agent:
-                <strong>{{ ticket.assigned_to.username }}</strong>
-            {% else %}
-                No support agent assigned yet.
-            {% endif %}
-        </p>
+    <p>
+        {% if ticket.assigned_to %}
+            Current agent: {{ ticket.assigned_to.username }}
+        {% else %}
+            No support agent assigned yet.
+        {% endif %}
+    </p>
 
-        <form method="POST" class="assignment-form">
-            {% csrf_token %}
+    <form method="POST" action="" class="assignment-form">
+        {% csrf_token %}
 
-            <input type="hidden" name="action" value="assign_ticket">
+        <input type="hidden" name="action" value="assign_ticket">
 
-            {{ assignment_form.assigned_to }}
-            {{ assignment_form.assigned_to.errors }}
+        <label for="id_assigned_to">Select Support Agent</label>
 
-            <button type="submit">
-                Assign Ticket
-            </button>
-        </form>
+        <select name="assigned_to" id="id_assigned_to">
+    <option value="">انتخاب پشتیبان</option>
 
-    </div>
+    {% for user in assignment_form.fields.assigned_to.queryset %}
+        <option value="{{ user.id }}">
+            {{ user.username }}
+        </option>
+    {% endfor %}
+</select>
 
+        {% if assignment_form.errors %}
+            <div class="form-errors">
+                {{ assignment_form.errors }}
+            </div>
+        {% endif %}
+
+        <button type="submit">
+            Assign Ticket
+        </button>
+
+    </form>
+
+</div>
     <!-- Ticket Description -->
     <div class="ticket-description">
 

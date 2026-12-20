@@ -1,34 +1,24 @@
+
 from django.shortcuts import render, redirect
-from .froms import TicketAssignmentForm 
+from django.db.models import Q
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.urls import reverse_lazy
 from django.views.generic import (
     TemplateView,
     CreateView,
     ListView,
     DetailView,
     UpdateView,
-    DeleteView
+    DeleteView,
 )
 
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-
-from django.urls import reverse_lazy
-
-from .froms import TicketForm, ReplyForm, TicketStatusForm
-
+from .forms import TicketForm, ReplyForm, TicketStatusForm, TicketAssignmentForm
 from .models import Category, Ticket
 
-
-# =========================
-# General Views
-# =========================
 
 def home(req):
     return render(req, 'home.html')
 
-
-# =========================
-# Customer Views
-# =========================
 
 class DashboardView(LoginRequiredMixin, TemplateView):
     template_name = 'dashboard.html'
@@ -47,7 +37,6 @@ class DashboardView(LoginRequiredMixin, TemplateView):
         context['resolved_tickets'] = tickets.filter(
             status='resolved'
         ).count()
-
         context['recent_tickets'] = tickets.order_by('-created_at')[:5]
 
         return context
@@ -62,7 +51,6 @@ class CreateTicket(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.owner = self.request.user
         form.instance.status = 'open'
-
         return super().form_valid(form)
 
 
@@ -97,7 +85,6 @@ class ListTicketView(LoginRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
 
         context['categories'] = Category.objects.all()
-
         context['search'] = self.request.GET.get('search', '')
         context['selected_category'] = self.request.GET.get('category', '')
         context['selected_status'] = self.request.GET.get('status', '')
@@ -116,9 +103,7 @@ class DetailTicketView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-
         context['reply_form'] = ReplyForm()
-
         return context
 
     def post(self, request, *args, **kwargs):
@@ -128,10 +113,8 @@ class DetailTicketView(LoginRequiredMixin, DetailView):
 
         if form.is_valid():
             reply = form.save(commit=False)
-
             reply.ticket = self.object
             reply.user = request.user
-
             reply.save()
 
             return redirect(
@@ -169,10 +152,6 @@ class DeleteTicket(LoginRequiredMixin, DeleteView):
         return Ticket.objects.filter(owner=self.request.user)
 
 
-# =========================
-# Support Permission
-# =========================
-
 class SupportRequiredMixin(UserPassesTestMixin):
 
     def test_func(self):
@@ -180,13 +159,23 @@ class SupportRequiredMixin(UserPassesTestMixin):
 
         return (
             user.is_authenticated
-            and user.groups.filter(name='Support').exists()
+            and (
+                user.is_superuser
+                or user.groups.filter(name='Support').exists()
+            )
         )
 
+    def get_support_queryset(self):
+        user = self.request.user
 
-# =========================
-# Support Dashboard
-# =========================
+        if user.is_superuser:
+            return Ticket.objects.all()
+
+        return Ticket.objects.filter(
+            Q(assigned_to=user) |
+            Q(assigned_to__isnull=True)
+        )
+
 
 class SupportDashboardView(
     LoginRequiredMixin,
@@ -198,33 +187,25 @@ class SupportDashboardView(
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        tickets = Ticket.objects.all()
+        tickets = self.get_support_queryset()
 
         context['total_tickets'] = tickets.count()
         context['open_tickets'] = tickets.filter(status='open').count()
-
         context['in_progress_tickets'] = tickets.filter(
             status='in_progress'
         ).count()
-
         context['resolved_tickets'] = tickets.filter(
             status='resolved'
         ).count()
-
         context['closed_tickets'] = tickets.filter(
             status='closed'
         ).count()
-
         context['recent_tickets'] = tickets.order_by(
             '-created_at'
         )[:5]
 
         return context
 
-
-# =========================
-# Support Ticket List
-# =========================
 
 class SupportTicketListView(
     LoginRequiredMixin,
@@ -236,7 +217,7 @@ class SupportTicketListView(
     context_object_name = 'tickets'
 
     def get_queryset(self):
-        queryset = Ticket.objects.all().order_by('-created_at')
+        queryset = self.get_support_queryset()
 
         search = self.request.GET.get('search')
         status = self.request.GET.get('status')
@@ -255,13 +236,12 @@ class SupportTicketListView(
         if category:
             queryset = queryset.filter(category_id=category)
 
-        return queryset
+        return queryset.order_by('-created_at')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
         context['categories'] = Category.objects.all()
-
         context['search'] = self.request.GET.get('search', '')
         context['selected_status'] = self.request.GET.get('status', '')
         context['selected_priority'] = self.request.GET.get('priority', '')
@@ -269,10 +249,6 @@ class SupportTicketListView(
 
         return context
 
-
-# =========================
-# Support Ticket Detail
-# =========================
 
 class SupportTicketDetailView(
     LoginRequiredMixin,
@@ -284,17 +260,18 @@ class SupportTicketDetailView(
     context_object_name = 'ticket'
 
     def get_queryset(self):
-        return Ticket.objects.all()
+        return self.get_support_queryset()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
         context['reply_form'] = ReplyForm()
-
         context['status_form'] = TicketStatusForm(
             instance=self.object
         )
-        context['assigned_form'] = TicketAssignmentForm(instance=self.object)
+        context['assignment_form'] = TicketAssignmentForm(
+            instance=self.object
+        )
 
         return context
 
@@ -303,9 +280,7 @@ class SupportTicketDetailView(
 
         action = request.POST.get('action')
 
-        # Change Ticket Status
         if action == 'change_status':
-
             form = TicketStatusForm(
                 request.POST,
                 instance=self.object
@@ -324,17 +299,13 @@ class SupportTicketDetailView(
 
             return self.render_to_response(context)
 
-        # Send Reply
         elif action == 'reply':
-
             form = ReplyForm(request.POST)
 
             if form.is_valid():
                 reply = form.save(commit=False)
-
                 reply.ticket = self.object
                 reply.user = request.user
-
                 reply.save()
 
                 return redirect(
@@ -346,18 +317,26 @@ class SupportTicketDetailView(
             context['reply_form'] = form
 
             return self.render_to_response(context)
-        
-        # assign_ticket
-        if action =='assign_ticket':
-            form = TicketAssignmentForm(request.POST,instance=self.object)
+
+        elif action == 'assign_ticket':
+            form = TicketAssignmentForm(
+                request.POST,
+                instance=self.object
+            )
+
             if form.is_valid():
                 form.save()
-                return redirect('tickets:support-ticket-detail',pk=self.object.pk)
+
+                return redirect(
+                    'tickets:support-ticket-detail',
+                    pk=self.object.pk
+                )
+
             context = self.get_context_data()
-            context['assignment_form'] = form()
+            context['assignment_form'] = form
+
             return self.render_to_response(context)
-        
-        # Unknown Action
+
         return redirect(
             'tickets:support-ticket-detail',
             pk=self.object.pk
