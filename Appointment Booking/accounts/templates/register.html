@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <title>ثبت‌نام</title>
+</head>
+<body>
+    <main class="register-card">
+        <header class="card-header">
+            <span class="brand">سامانه نوبت‌دهی</span>
+            <h1>ساخت حساب کاربری</h1>
+        </header>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="name-row">
+                <div class="field">
+                    <label for="{{ form.first_name.id_for_label }}">نام</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.last_name.id_for_label }}">نام خانوادگی</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+            </div>
+
+            {% for field in form %}
+                {% if field.name != 'first_name' and field.name != 'last_name' %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                        {% if field.help_text %}
+                            <details>
+                                <summary>راهنمای رمز عبور</summary>
+                                {{ field.help_text|safe }}
+                            </details>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+                        <a href="{% url 'accounts:login' %}">ورود به حساب کاربری</a>
+            <button type="submit">ثبت‌نام </button>
+
+
+        </form>
+    </main>
+</body>
+</html>

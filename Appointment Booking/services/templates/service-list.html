@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
+    <title>خدمات</title>
+</head>
+<body>
+    <main class="register-card">
+        <header class="card-header">
+            <span class="brand">سامانه نوبت‌دهی</span>
+            <h1>انتخاب خدمت</h1>
+        </header>
+
+        {% for service in services %}
+            <article>
+                <h2>{{ service.title }}</h2>
+                <p>{{ service.description }}</p>
+                <p>مدت‌زمان: {{ service.duration_minutes }} دقیقه</p>
+                <a class="service-select" href="{% url 'services:service-detail' service.pk %}">
+    انتخاب خدمت
+</a>
+            </article>
+            <hr>
+        {% empty %}
+            <p>فعلاً خدمت فعالی برای نمایش وجود ندارد.</p>
+        {% endfor %}
+
+        <p class="login-link">
+            <a href="{% url 'accounts:dashboard' %}">بازگشت به داشبورد</a>
+        </p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <title>ورود به حساب</title>
+</head>
+<body>
+    <main class="register-card">
+        <header class="card-header">
+            <span class="brand">سامانه نوبت‌دهی</span>
+            <h1>ورود به حساب کاربری</h1>
+        </header>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">ایمیل</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}">رمز عبور</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit">ورود</button>
+        </form>
+
+        <p class="login-link">
+            حساب نداری؟ <a href="{% url 'accounts:registration-view' %}">ثبت‌نام کن</a>
+        </p>
+    </main>
+</body>
+</html>

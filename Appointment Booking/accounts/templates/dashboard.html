@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <title>داشبورد کاربر</title>
+</head>
+<body>
+    <main class="register-card">
+        <header class="card-header">
+            <span class="brand">سامانه نوبت‌دهی</span>
+            <h1>داشبورد کاربر</h1>
+        </header>
+
+        <p>خوش اومدی، {{ request.user.first_name|default:request.user.email }}!</p>
+        <p>اینجا می‌تونی نوبت‌هات رو ببینی و مدیریت کنی.</p>
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button>خروج</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
+    <title>جزئیات خدمت</title>
+</head>
+<body>
+    <main class="register-card">
+        <header class="card-header">
+            <span class="brand">سامانه نوبت‌دهی</span>
+            <h1>{{ service.title }}</h1>
+        </header>
+
+        {% if service.description %}
+            <p>{{ service.description }}</p>
+        {% endif %}
+        <p>مدت‌زمان: {{ service.duration_minutes }} دقیقه</p>
+
+        <p class="login-link">
+            <a href="{% url 'services:services' %}">بازگشت به فهرست خدمات</a>
+        </p>
+    </main>
+</body>
+</html>
