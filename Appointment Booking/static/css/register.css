@@ -198,3 +198,17 @@ button:hover {
         transition: none;
     }
 }
+
+.service-select {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #735344, #49332a);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-select:hover {
+    box-shadow: 0 6px 14px #49302430;
+}

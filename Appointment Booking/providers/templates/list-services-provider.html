@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="provider-container">
+
+    <h2>لیست ارائه‌دهندگان</h2>
+
+    {% for provider in providers %}
+
+        <div class="provider-card">
+
+            <h3>{{ provider.provider.get_full_name }}</h3>
+
+            <p>تخصص: {{ provider.specialization }}</p>
+
+            <p>سابقه کاری: {{ provider.experience_years }} سال</p>
+
+            <p>{{ provider.bio }}</p>
+
+            <a href="{% url 'providers:detail' provider.pk %}">
+                مشاهده جزئیات
+            </a>
+
+            <a href="{% url 'providers:update' provider.pk %}">
+                ویرایش
+            </a>
+
+            <a href="{% url 'providers:delete' provider.pk %}">
+                حذف
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>هنوز ارائه‌دهنده‌ای ثبت نشده است.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'providers:create' %}">
+        ایجاد پروفایل جدید
+    </a>
+
+</div>
+
+{% endblock %}

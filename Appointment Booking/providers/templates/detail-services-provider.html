@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="provider-container">
+
+    <h2>جزئیات ارائه‌دهنده</h2>
+
+    <h3>{{ provider.provider.get_full_name }}</h3>
+
+    <p>ایمیل: {{ provider.provider.email }}</p>
+
+    <p>تخصص: {{ provider.specialization }}</p>
+
+    <p>سابقه کاری: {{ provider.experience_years }} سال</p>
+
+    <p>درباره ارائه‌دهنده:</p>
+
+    <p>{{ provider.bio|default:"توضیحاتی ثبت نشده است." }}</p>
+
+    <p>
+        وضعیت:
+        {% if provider.is_active %}
+            فعال
+        {% else %}
+            غیرفعال
+        {% endif %}
+    </p>
+
+    <a href="{% url 'providers:update' provider.pk %}">
+        ویرایش پروفایل
+    </a>
+
+    <a href="{% url 'providers:list' %}">
+        بازگشت به لیست
+    </a>
+
+</div>
+
+{% endblock %}

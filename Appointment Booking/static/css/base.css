@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #f7f3ef;
+    color: #38291f;
+    direction: rtl;
+    min-height: 100vh;
+}
+
+header {
+    background: #543522;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header h2 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #e7c7a8;
+}
+
+nav form {
+    margin: 0;
+}
+
+nav button {
+    background: #a77b56;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #c49a75;
+}
+
+main {
+    width: 100%;
+    min-height: 75vh;
+    padding: 30px 20px;
+}
+
+footer {
+    background: #543522;
+    color: #eee0d2;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+a {
+    transition: 0.3s;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+}

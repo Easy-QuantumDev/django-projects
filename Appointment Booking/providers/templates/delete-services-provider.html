@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="provider-container">
+
+    <h2>حذف پروفایل ارائه‌دهنده</h2>
+
+    <p>
+        آیا مطمئن هستید که می‌خواهید پروفایل
+        {{ object.provider.get_full_name }}
+        را حذف کنید؟
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit">بله، حذف کن</button>
+    </form>
+
+    <a href="{% url 'providers:detail' object.pk %}">
+        انصراف
+    </a>
+
+</div>
+
+{% endblock %}

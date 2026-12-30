@@ -1,0 +1,27 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="provider-container">
+
+    <h2>ساخت پروفایل ارائه‌دهنده</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            ایجاد پروفایل
+        </button>
+    </form>
+
+    <a href="{% url 'accounts:dashboard' %}">
+        بازگشت به داشبورد
+    </a>
+
+</div>
+
+{% endblock %}
